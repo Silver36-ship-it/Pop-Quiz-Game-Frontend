@@ -11,7 +11,7 @@ Pop Quiz Game is a frontend web application built with React that provides an in
 
 ## Tech Stack
 - Frontend: React, JavaScript
-- Styling: CSS / Tailwind CSS (if applicable)
+- Styling: Tailwind CSS
 - Communication: WebSocket / REST API
 - Backend (separate service): Go
 - Tools: Git, GitHub

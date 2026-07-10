@@ -39,7 +39,7 @@ const HostCreateQuizAndGame = () => {
         try{
         if(!title || questions.length === 0)
             return;
-        const res = await fetch("http://localhost:8080/quiz",{
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/quiz`,{
             method : "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({
@@ -63,7 +63,7 @@ const HostCreateQuizAndGame = () => {
 
     const createGame = async ()=>{
         if(!quizId) return;
-        const res = await fetch("http://localhost:8080/game",{
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/game`,{
             method : "POST",
             headers : {"Content-Type": "application/json"},
             body : JSON.stringify({quizId}),

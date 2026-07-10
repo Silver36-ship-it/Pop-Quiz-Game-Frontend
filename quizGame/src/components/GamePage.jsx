@@ -38,9 +38,9 @@ const GamePage = () => {
         setAnswerResult(null);
         setIsGameOver(false);
 
-        const ws = new WebSocket(
-            `ws://localhost:8080/ws/join?gameCode=${gameCode}&playerId=${playerId}`
-        );
+       const ws = new WebSocket(
+    `${import.meta.env.VITE_WS_URL}/ws/join?gameCode=${gameCode}&playerId=${playerId}`
+);
 
         ws.onopen = () => {
             console.log("WebSocket connected");
@@ -79,7 +79,7 @@ const GamePage = () => {
                         setGameState("PLAYING");
                         break;
 
-                    case "ANSWER_RESULT":
+                    case "ANSWER_RESULT": 
                         const correctAnswer = msg.correctAnswer ?? msg.CorrectAnswer;
                         const lastSelectedAnswer = selectedAnswerRef.current;
 
@@ -168,11 +168,11 @@ const GamePage = () => {
 
    const startGame = async () => {
      try {
-         const res = await fetch("http://localhost:8080/game/start", {
-             method: "POST",
-             headers: { "Content-Type": "application/json" },
-             body: JSON.stringify({ gameCode }),
-         });
+         const res = await fetch(`${import.meta.env.VITE_API_URL}/game/start`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ gameCode }),
+            });
          if (!res.ok) {
              console.error("Failed to start game");
          }
